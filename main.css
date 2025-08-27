@@ -1,0 +1,235 @@
+/*
+ * 1. VARIÁVEIS DE CORES E FONTES
+ */
+:root {
+    --primary-color: #b5c48b; /* Verde principal */
+    --primary-hover: #8f9b6c; /* Verde mais escuro para hover */
+    --text-color: #5d4a3a;    /* Marrom para textos */
+    --background-color: #f0f8e8; /* Cor de fundo do corpo */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+    --font-script: 'Pinyon Script', cursive;
+}
+
+/*
+ * 2. ESTILOS GERAIS (SOBRESCREVENDO BOOTSTRAP)
+ */
+body {
+    background-color: var(--background-color);
+    background-image: url('fundo-floral.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: var(--font-body);
+    color: #333;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    color: var(--text-color);
+    font-size: 2.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h3.subsection-title {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/*
+ * 3. COMPONENTES PERSONALIZADOS
+ */
+
+/* Card principal de conteúdo */
+.main-content-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    margin-bottom: 50px;
+}
+@media (max-width: 768px) {
+    .main-content-card {
+        padding: 25px;
+    }
+    .section-title {
+        font-size: 2em;
+    }
+}
+
+/* Card verde */
+.green-card {
+    background-color: rgba(181, 196, 139, 0.9);
+}
+
+/* Botão Principal */
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    border-radius: 50px !important;
+    padding: 12px 30px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+    transform: scale(1.05);
+}
+
+/* Formulários */
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(181, 196, 139, 0.5);
+}
+
+/* Alinha os rótulos do formulário no centro */
+form .form-label {
+    width: 100%;
+    text-align: center;
+}
+
+/* Iframe (mapa) responsivo */
+.iframe-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding-top: 75%; /* Proporção 4:3 */
+}
+.iframe-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/*
+ * 4. ESTILOS ESPECÍFICOS DAS SEÇÕES
+ */
+
+/* Header e Navegação */
+.main-header {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+.header-logo {
+    height: 40px;
+}
+.nav-link {
+    color: var(--text-color) !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color) !important;
+}
+.navbar-toggler {
+    border: none;
+}
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+
+/* Seção Home (Hero) */
+.hero-section {
+    background-image: url('fundoo.png');
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+}
+.hero-content {
+    padding-top: 150px;
+}
+.couple-name {
+    font-family: var(--font-script);
+    font-size: 5em;
+    color: var(--text-color);
+}
+.hero-date, .countdown-text {
+    font-size: 1.2em;
+}
+
+/* Seção Casal */
+.couple-image {
+    border: 5px solid #f0f8e8;
+    /* Opcional: manter a borda caso goste do efeito */
+    /* A sombra e o arredondamento agora são feitos por classes do Bootstrap no HTML */
+}
+
+/* Seção Traje */
+.dresscode-img {
+    max-width: 350px;
+}
+.dress-code-group {
+    background-color: #f8f8f8;
+    padding: 30px;
+    border-radius: 10px;
+    height: 100%;
+}
+.rules i {
+    color: var(--primary-color);
+}
+
+/* Seção Guia do Convidado */
+.info-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: var(--text-color);
+    height: 150px;
+    transition: all 0.3s ease;
+}
+.info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.info-card i {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+.info-card:hover i {
+    color: #fff;
+}
+.info-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1em;
+    margin: 0;
+}
+
+/* Seção Manual do Convidado */
+.guest-manual-list i {
+    color: var(--primary-color);
+}
+
+/* Footer */
+.main-footer {
+    color: var(--text-color);
+}
